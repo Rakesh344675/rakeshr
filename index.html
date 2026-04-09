@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<title>Surabhi 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:black;
+    color:white;
+}
+
+/* REELS CONTAINER */
+.reels{
+    position:relative;
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* SLIDES (VERTICAL) */
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center;
+    transform:translateY(100%);
+    transition:transform 0.6s ease-in-out;
+}
+.active{
+    transform:translateY(0);
+}
+
+/* OVERLAY */
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4);
+}
+
+/* CONTENT */
+.content{
+    position:absolute;
+    bottom:80px;
+    width:100%;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3em;
+}
+
+.message{
+    background:rgba(0,0,0,0.5);
+    padding:15px;
+    border-radius:15px;
+    font-size:1.2em;
+    line-height:1.7em;
+}
+
+/* HEART */
+.heart{
+    position:absolute;
+    font-size:80px;
+    opacity:0;
+    transform:scale(0.5);
+    transition:0.4s;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(0.5);
+}
+.show{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1.5);
+}
+
+/* PROFILE */
+.profile{
+    position:absolute;
+    top:20px;
+    left:15px;
+    display:flex;
+    align-items:center;
+}
+.dp{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    border:2px solid #ff416c;
+    background-size:cover;
+}
+.name{
+    margin-left:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="reels">
+
+<!-- SLIDES -->
+<div class="slide active" style="background-image:url('photo1.jpg')"></div>
+<div class="slide" style="background-image:url('photo2.jpg')"></div>
+<div class="slide" style="background-image:url('photo3.jpg')"></div>
+
+<div class="overlay"></div>
+
+<!-- PROFILE -->
+<div class="profile">
+<div class="dp" style="background-image:url('photo1.jpg')"></div>
+<div class="name">surabhi ❤️</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+<h1>Surabhi 💖</h1>
+
+<div class="message">
+Advance Happy Birthday 🎉<br><br>
+
+I didn’t want to wait… because you are very special ❤️<br><br>
+
+This year we’ll make your birthday unforgettable 💫<br><br>
+
+Your smile means everything 😊<br><br>
+
+You are my strength and happiness ❤️<br><br>
+
+Sorry for everything 🙏💔<br><br>
+
+I’ll always be there for you 💕
+</div>
+</div>
+
+<div class="heart" id="heart">❤️</div>
+
+</div>
+
+<script>
+
+let slides=document.querySelectorAll('.slide');
+let current=0;
+
+// SHOW SLIDE
+function showSlide(index){
+    slides.forEach((s,i)=>{
+        s.style.transform = `translateY(${(i-index)*100}%)`;
+    });
+}
+
+// INITIAL
+showSlide(current);
+
+// SWIPE DETECTION
+let startY=0;
+
+document.addEventListener("touchstart",(e)=>{
+    startY=e.touches[0].clientY;
+});
+
+document.addEventListener("touchend",(e)=>{
+    let endY=e.changedTouches[0].clientY;
+    let diff=startY-endY;
+
+    if(diff>50){
+        current=(current+1)%slides.length;
+    }
+    else if(diff<-50){
+        current=(current-1+slides.length)%slides.length;
+    }
+
+    showSlide(current);
+});
+
+// DOUBLE TAP ❤️
+let lastTap=0;
+document.addEventListener("touchend",(e)=>{
+    let now=new Date().getTime();
+    if(now-lastTap<300){
+        let heart=document.getElementById("heart");
+        heart.classList.add("show");
+        setTimeout(()=>heart.classList.remove("show"),600);
+    }
+    lastTap=now;
+});
+
+</script>
+
+</body>
+</html>
